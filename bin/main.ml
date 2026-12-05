@@ -17,7 +17,10 @@ module type Day = sig
 end
 
 let days : (string * (module Day)) list =
-  [ "inputs/day1.txt", (module Day_one); "inputs/day2_test.txt", (module Day_two) ]
+  [ "inputs/day1.txt", (module Day_one)
+  ; "inputs/day2.txt", (module Day_two)
+  ; "input/day3.txt", (module Day_tree)
+  ]
 ;;
 
 let run_day ~path (module D : Day) =
