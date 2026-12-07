@@ -46,10 +46,6 @@ let count_from_origin grid (row, coll) heigt width =
     loop 1 0)
 ;;
 
-let valid_candidate (row, coll) height width =
-  row >= 0 && row <= height && coll >= 0 && coll <= width
-;;
-
 let count_from_origin grid height width rotate (row, coll) =
   if not (is_tree grid height width (row, coll))
   then 0
