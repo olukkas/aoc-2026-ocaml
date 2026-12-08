@@ -105,4 +105,4 @@ let part_a (input : t) : int =
   fold_left input ~init:0 ~f:(fun acc barcode -> acc + shortest_sequence barcode)
 ;;
 
-let part_b (input : t) : int = 0
+let part_b : t -> int = shortest_sequence % List.flatten

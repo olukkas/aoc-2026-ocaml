@@ -20,7 +20,7 @@ let days : (string * (module Day)) list =
   [ "inputs/day1.txt", (module Day_one)
   ; "inputs/day2.txt", (module Day_two)
   ; "inputs/day3.txt", (module Day_three)
-  ; "inputs/day4_example.txt", (module Day_four)
+  ; "inputs/day4.txt", (module Day_four)
   ]
 ;;
 
