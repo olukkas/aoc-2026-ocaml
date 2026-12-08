@@ -1,6 +1,6 @@
 open Utils
 
-let day = 4
+let path = "inputs/day4.txt"
 
 type color =
   | Red

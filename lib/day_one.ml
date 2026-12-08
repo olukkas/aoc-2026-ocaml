@@ -1,7 +1,7 @@
 open Utils
 module IntMap = Map.Make (Int)
 
-let day = 1
+let path = "inputs/day1.txt"
 
 type t = int IntMap.t
 

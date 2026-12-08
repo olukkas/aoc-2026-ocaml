@@ -1,4 +1,4 @@
-let day = 3
+let path = "inputs/day3.txt"
 
 type terrain =
   | Tree

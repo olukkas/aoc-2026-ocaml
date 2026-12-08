@@ -1,4 +1,4 @@
-let day = 2
+let path = "inputs/day2.txt"
 
 type color =
   | Red
