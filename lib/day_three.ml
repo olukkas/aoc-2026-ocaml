@@ -23,7 +23,11 @@ let parse path =
 ;;
 
 let is_tree grid heigt width (row, coll) =
-  row >= 0 && row <= heigt && coll >= 0 && coll <= heigt && grid.(row).(coll) = Tree
+  row >= 0
+  && row <= heigt
+  && coll >= 0
+  && coll <= heigt
+  && grid.(row).(coll) = Tree
 ;;
 
 let find_candidates (row, coll) (dr, dc) =
@@ -39,7 +43,9 @@ let count_from_origin grid (row, coll) heigt width =
       then acc
       else (
         let candidates = find_candidates (row, coll) (0, d) in
-        let all_trees = List.for_all (fun (r, c) -> grid.(r).(c) = Tree) candidates in
+        let all_trees =
+          List.for_all (fun (r, c) -> grid.(r).(c) = Tree) candidates
+        in
         let next_acc = if all_trees then acc + 1 else acc in
         loop (d + 1) next_acc)
     in

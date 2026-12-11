@@ -10,7 +10,8 @@ let frequencies lst =
     | None -> Some 1
     | Some count -> Some (count + 1)
   in
-  fold_left lst ~init:IntMap.empty ~f:(fun map num -> IntMap.update num increment map)
+  fold_left lst ~init:IntMap.empty ~f:(fun map num ->
+    IntMap.update num increment map)
 ;;
 
 let get_top3_product ~cmp parsed =

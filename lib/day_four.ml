@@ -96,11 +96,14 @@ let has_period barcode len =
 
 (* using default argumento remove necessity of an auxiliar function to increment the length*)
 let rec shortest_sequence ?(len = 1) barcode =
-  if has_period barcode len then len else shortest_sequence barcode ~len:(len + 1)
+  if has_period barcode len
+  then len
+  else shortest_sequence barcode ~len:(len + 1)
 ;;
 
 let part_a (input : t) : int =
-  fold_left input ~init:0 ~f:(fun acc barcode -> acc + shortest_sequence barcode)
+  fold_left input ~init:0 ~f:(fun acc barcode ->
+    acc + shortest_sequence barcode)
 ;;
 
 let part_b : t -> int = shortest_sequence % List.flatten
