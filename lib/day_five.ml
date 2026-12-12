@@ -1,4 +1,6 @@
-let path = "inputs/day5_example.txt"
+let path = "inputs/day5.txt"
+
+module IntSet = Set.Make (Int)
 
 type button =
   | Digit of int
@@ -9,9 +11,6 @@ type button =
   | Backspace
 
 type t = button list
-
-let char_to_int c = Char.(code c - code '0')
-let int_to_char i = Char.(chr (code '0' + i))
 
 let parse path =
   let open Utils in
@@ -33,7 +32,7 @@ let parse path =
 ;;
 
 let rec to_octal n =
-  match n mod 8 with
+  match n / 8 with
   | 0 -> n
   | remaining -> (10 * to_octal remaining) + (n mod 8)
 ;;
@@ -50,15 +49,33 @@ let rec replace_digit number digit replacement =
     else (10 * replaced) + last_digit
 ;;
 
-let calc_display buttons =
-  Utils.fold_left buttons ~init:0 ~f:(fun display -> function
-    | Octal -> to_octal display
-    | Backspace -> display / 10
-    | Digit n -> (display * 10) + n
-    | Mult n -> display * n
-    | Div n -> display / n
-    | Replace (a, b) -> replace_digit display a b)
+let press display = function
+  | Octal -> to_octal display
+  | Backspace -> display / 10
+  | Digit n -> (display * 10) + n
+  | Mult n -> display * n
+  | Div n -> display / n
+  | Replace (a, b) -> replace_digit display a b
 ;;
 
-let part_a (input : t) : int = failwith "todo"
-let part_b (input : t) : int = failwith "todo"
+let expand_states buttons states =
+  let add_next_state display state btn = IntSet.add (press display btn) state in
+  IntSet.fold
+    (fun display acc ->
+       Utils.fold_left buttons ~init:acc ~f:(add_next_state display))
+    states
+    states
+;;
+
+let rec reach_within steps buttons states =
+  if steps = 0
+  then states
+  else reach_within (steps - 1) buttons (expand_states buttons states)
+;;
+
+let part_a buttons =
+  let reachable = reach_within 3 buttons (IntSet.singleton 0) in
+  IntSet.fold ( + ) reachable 0
+;;
+
+let part_b (buttons : t) : int = 0
