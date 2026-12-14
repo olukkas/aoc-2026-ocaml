@@ -37,12 +37,12 @@ let rec to_octal n =
   | remaining -> (10 * to_octal remaining) + (n mod 8)
 ;;
 
-let rec replace_digit number digit replacement =
+let rec replace_digit number ~digit ~replacement =
   match number < 10 with
   | true when number = digit -> replacement
   | true -> number
   | false ->
-    let replaced = replace_digit (number / 10) digit replacement in
+    let replaced = replace_digit (number / 10) ~digit ~replacement in
     let last_digit = number mod 10 in
     if last_digit = digit
     then (10 * replaced) + replacement
@@ -55,7 +55,7 @@ let press display = function
   | Digit n -> (display * 10) + n
   | Mult n -> display * n
   | Div n -> display / n
-  | Replace (a, b) -> replace_digit display a b
+  | Replace (digit, replacement) -> replace_digit display ~digit ~replacement
 ;;
 
 let expand_states buttons states =
@@ -78,4 +78,20 @@ let part_a buttons =
   IntSet.fold ( + ) reachable 0
 ;;
 
-let part_b (buttons : t) : int = 0
+let rec reachable_numbers reached buttons display =
+  match display with
+  | [] -> reached
+  | number :: rest ->
+    let reached = IntSet.add number reached in
+    buttons
+    |> Utils.map ~f:(press number)
+    |> Utils.filter ~f:(fun n -> n <= 9999)
+    |> Utils.filter ~f:(fun n -> not @@ IntSet.mem n reached)
+    |> List.append rest
+    |> reachable_numbers reached buttons
+;;
+
+let part_b buttons =
+  let reached = reachable_numbers IntSet.empty buttons [ 0 ] in
+  IntSet.fold ( + ) reached 0
+;;
