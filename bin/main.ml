@@ -21,6 +21,7 @@ let days : (module Day) list =
   ; (module Day_three)
   ; (module Day_four)
   ; (module Day_five)
+  ; (module Day_six)
   ]
 ;;
 

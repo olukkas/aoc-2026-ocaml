@@ -6,6 +6,7 @@ let read_file path = In_channel.with_open_text path In_channel.input_all
 let fold_left list ~init ~f = List.fold_left f init list
 let map list ~f = List.map f list
 let filter list ~f = List.filter f list
+let for_all list ~f = List.for_all f list
 let get_chars str = List.of_seq @@ String.to_seq str
 
 (* char functions *)
