@@ -7,9 +7,14 @@ Este repositório reúne minhas soluções para os desafios do [Advent of Code 2
 | Dia | Parte 1 | Parte 2 | Código |
 | --- | :---: | :---: | --- |
 | 01 | Concluído | Concluído | [lib/day_one.ml](lib/day_one.ml) |
-| 02-25 | Pendente | Pendente | - |
+| 02 | Concluído | Concluído | [lib/day_two.ml](lib/day_two.ml) |
+| 03 | Concluído | Concluído | [lib/day_three.ml](lib/day_three.ml) |
+| 04 | Concluído | Concluído | [lib/day_four.ml](lib/day_four.ml) |
+| 05 | Concluído | Concluído | [lib/day_five.ml](lib/day_five.ml) |
+| 06 | Pendente | Concluído | [lib/day_six.ml](lib/day_six.ml) |
+| 07-25 | Pendente | Pendente | - |
 
-> Até o momento, somente o Dia 1 possui uma implementação completa.
+> Até o momento, os Dias 1 a 5 possuem ambas as partes resolvidas. No Dia 6, apenas a Parte 2 está resolvida.
 
 ## Executando as soluções
 
