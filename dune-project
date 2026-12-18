@@ -19,7 +19,7 @@
  (name aoc)
  (synopsis "2026 Advent of Code solutions in OCaml")
  (description "A longer description")
- (depends ocaml)
+ (depends ocaml base)
  (tags
   (aoc "Advent of Code 2026" ocaml programming)))
 
